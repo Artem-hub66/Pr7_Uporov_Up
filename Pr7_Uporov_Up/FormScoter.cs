@@ -9,7 +9,7 @@ namespace Pr7_Uporov_Up
     {
         public User CurrentUser { get; private set; }
         public bool IsGuest { get; private set; }
-        public FormScoter()
+        public FormScoter(User user, bool guest)
         {
             InitializeComponent();
 
@@ -28,7 +28,6 @@ namespace Pr7_Uporov_Up
 
             lblUserName.Text = IsGuest ? "Гость" : CurrentUser.UserName;
 
-            LoadTovars();
         }
 
         private void BtnLogout_Click(object sender, EventArgs e)

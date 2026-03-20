@@ -122,7 +122,7 @@ public partial class Pr7UpUporovContext : DbContext
                 .HasForeignKey(d => d.ModelId)
                 .HasConstraintName("fk_scooters_to_models");
 
-            entity.HasOne(d => d.StatusScooterNavigation).WithMany(p => p.Scooters)
+            entity.HasOne(d => d.StatusesScooter).WithMany(p => p.Scooters)
                 .HasForeignKey(d => d.StatusScooter)
                 .HasConstraintName("fk_scooters_to_statuses_scooter");
         });
@@ -171,7 +171,7 @@ public partial class Pr7UpUporovContext : DbContext
             entity.Property(e => e.Telefone).HasColumnName("telefone");
             entity.Property(e => e.UserName).HasColumnName("user_name");
 
-            entity.HasOne(d => d.IdRoleNavigation).WithMany(p => p.Users)
+            entity.HasOne(d => d.Role).WithMany(p => p.Users)
                 .HasForeignKey(d => d.IdRole)
                 .HasConstraintName("fk_users_to_roles");
         });
